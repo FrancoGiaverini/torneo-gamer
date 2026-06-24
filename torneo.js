@@ -5,6 +5,29 @@ const jugadores = [
   { nombre: "Gandalf", pais: "PE", puntajes: [300, 250, 290] },
 ];
 
-for (let i = 0; i < jugadores.length; i++) {
-    console.log(jugadores[i].nombre, jugadores[i].pais);
-}
+const puntajeTotal = (jugador) => {
+    return jugador.puntajes.reduce((acumulador, puntaje) => acumulador + puntaje, 0);
+};
+
+const promedio = (jugador) => {
+    return puntajeTotal(jugador) / jugador.puntajes.length;
+};
+
+console.log(
+    `${jugadores[0].nombre}: total ${puntajeTotal(jugadores[0])}, promedio ${promedio(jugadores[0])}`
+);
+
+console.log(
+    `${jugadores[3].nombre}: total ${puntajeTotal(jugadores[3])}, promedio ${promedio(jugadores[3])}`
+);
+
+
+const crearResumen = (jugador) => ({
+    nombre: jugador.nombre,
+    total: puntajeTotal(jugador),
+    promedio: promedio(jugador)
+});
+
+console.log(crearResumen(jugadores[3]));
+
+
