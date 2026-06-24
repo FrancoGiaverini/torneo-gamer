@@ -80,3 +80,19 @@ const clasificar = (jugador, minimo = 400) => {
 console.log("Aragorn:", clasificar(jugadores[0]));
 console.log("Gandalf:", clasificar(jugadores[3]));
 console.log("Aragorn (mínimo 300):", clasificar(jugadores[0], 300));
+
+
+const medalla = (total) => {
+    if (total >= 800) return "🥇 Oro";
+    if (total >= 500) return "🥈 Plata";
+    if (total >= 300) return "🥉 Bronce";
+    return "Sin medalla";
+};
+
+paraCadaJugador(jugador => {
+    const total = puntajeTotal(jugador);
+
+    console.log(
+        `${jugador.nombre} (${total}): ${medalla(total)}`
+    );
+});
