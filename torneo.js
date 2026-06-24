@@ -96,3 +96,31 @@ paraCadaJugador(jugador => {
         `${jugador.nombre} (${total}): ${medalla(total)}`
     );
 });
+
+
+const reporteTorneo = () => {
+    console.log("===== TORNEO GAMER 2026 =====\n");
+
+    console.log("-- JUGADORES --");
+
+    paraCadaJugador(jugador => {
+        const total = puntajeTotal(jugador);
+        const prom = promedio(jugador);
+
+        console.log(
+            `${jugador.nombre}: ${total} pts (prom ${prom}) → ${medalla(total)} → ${clasificar(jugador)}`
+        );
+    });
+
+    console.log("\n-- ESTADÍSTICAS --");
+
+    console.log(
+        `Clasificados a la final: ${contarJugadoresQue(jugador => clasificar(jugador) === "Clasificado")}`
+    );
+
+    console.log(
+        `Jugadores de CL: ${contarJugadoresQue(jugador => jugador.pais === "CL")}`
+    );
+};
+
+reporteTorneo();
