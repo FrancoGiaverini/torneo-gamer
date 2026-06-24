@@ -31,3 +31,16 @@ const crearResumen = (jugador) => ({
 console.log(crearResumen(jugadores[3]));
 
 
+const paraCadaJugador = (accion) => {
+    for (let i = 0; i < jugadores.length; i++) {
+        accion(jugadores[i]);
+    }
+};
+
+paraCadaJugador(jugador => {
+    console.log(jugador.nombre);
+});
+
+paraCadaJugador(jugador => {
+    console.log(`${jugador.nombre} - ${jugador.pais}`);
+});
