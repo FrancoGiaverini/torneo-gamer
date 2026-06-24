@@ -44,3 +44,26 @@ paraCadaJugador(jugador => {
 paraCadaJugador(jugador => {
     console.log(`${jugador.nombre} - ${jugador.pais}`);
 });
+
+
+const contarJugadoresQue = (condicion) => {
+    let contador = 0;
+
+    for (let i = 0; i < jugadores.length; i++) {
+        if (condicion(jugadores[i])) {
+            contador++;
+        }
+    }
+
+    return contador;
+};
+
+console.log(
+    "Con 400+ puntos:",
+    contarJugadoresQue(jugador => puntajeTotal(jugador) >= 400)
+);
+
+console.log(
+    "Del país CL:",
+    contarJugadoresQue(jugador => jugador.pais === "CL")
+);
