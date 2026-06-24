@@ -67,3 +67,16 @@ console.log(
     "Del país CL:",
     contarJugadoresQue(jugador => jugador.pais === "CL")
 );
+
+
+const clasificar = (jugador, minimo = 400) => {
+    if (puntajeTotal(jugador) >= minimo) {
+        return "Clasificado";
+    }
+
+    return "Eliminado";
+};
+
+console.log("Aragorn:", clasificar(jugadores[0]));
+console.log("Gandalf:", clasificar(jugadores[3]));
+console.log("Aragorn (mínimo 300):", clasificar(jugadores[0], 300));
